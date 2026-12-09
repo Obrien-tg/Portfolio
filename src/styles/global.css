@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+:root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; interpolate-size: allow-keywords; }
 html { scroll-behavior: smooth; }
 body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradient(circle at 75% 0%, rgba(73,154,190,.14), transparent 32rem); }
 :focus-visible { @apply outline-none ring-2 ring-ice ring-offset-2 ring-offset-ink; }
@@ -13,8 +13,18 @@ body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradie
 }
 
 .animate-fade-up {
-  animation: fade-up 600ms cubic-bezier(.2, .7, .2, 1) both;
-  animation-delay: calc(var(--stagger-index, 0) * 85ms);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.has-scroll-reveal .animate-fade-up:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.has-scroll-reveal .animate-fade-up.is-visible {
+  animation: fade-up 500ms cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: calc(var(--stagger-index, 0) * 75ms);
 }
 
 .interactive-button {
@@ -45,14 +55,19 @@ body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradie
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .has-scroll-reveal .animate-fade-up:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
   *, *::before, *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
     animation-delay: 0ms !important;
   }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation-duration: .01ms !important;
   }
 }

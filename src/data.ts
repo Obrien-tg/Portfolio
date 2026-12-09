@@ -15,6 +15,7 @@ export type Project = {
   highlight: string;
   url: string;
   liveUrl?: string;
+  image?: string;
 };
 
 export const projects: Project[] = [

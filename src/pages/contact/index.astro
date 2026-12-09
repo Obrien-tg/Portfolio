@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionIntro from '../../components/SectionIntro.astro';
+import { contact } from '../../data';
 
 // Paste your free access key from https://web3forms.com below. It is safe to be public:
 // it only routes messages to your inbox and cannot sign in to anything.
@@ -15,7 +16,15 @@ const thanksUrl = new URL('/contact/thanks/', Astro.site ?? Astro.url).toString(
   <div class="mt-10 grid gap-10 md:grid-cols-[.8fr_1.2fr]">
     <aside class="space-y-5">
       <div><h2 class="font-display text-lg font-semibold text-white">What happens next?</h2><p class="mt-2 text-sm leading-7 text-slate-400">I'll read what you've shared and use it to understand the goal, ask any useful questions, and discuss a realistic next step. Sending a message doesn't commit you to a project.</p></div>
-      <div><h2 class="font-display text-lg font-semibold text-white">Prefer email?</h2><a class="mt-2 inline-block text-ice underline underline-offset-4 hover:text-white" href="mailto:gwanyanyaobrien55@gmail.com">gwanyanyaobrien55@gmail.com</a></div>
+      <div>
+        <h2 class="font-display text-lg font-semibold text-white">Get in touch</h2>
+        <div class="mt-3 space-y-2 text-sm">
+          <a class="block text-ice underline underline-offset-4 hover:text-white" href={`mailto:${contact.mainEmail}`}>{contact.mainEmail}</a>
+          <a class="block text-slate-400 underline underline-offset-4 hover:text-ice" href={`mailto:${contact.secondaryEmail}`}>{contact.secondaryEmail}</a>
+          <a class="block text-slate-400 underline underline-offset-4 hover:text-ice" href={`tel:${contact.phoneLink}`}>{contact.phoneDisplay}</a>
+          <p class="text-slate-500">{contact.location}</p>
+        </div>
+      </div>
       <p class="text-sm italic text-slate-500">Curious by nature. Building for freedom.</p>
     </aside>
     <form method="POST" action="https://api.web3forms.com/submit" class="space-y-6 rounded-2xl border border-slate-800 bg-panel/70 p-6 sm:p-8">

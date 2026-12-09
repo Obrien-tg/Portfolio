@@ -1,4 +1,12 @@
 // Project facts below were checked against each repository's README and files.
+export const contact = {
+  mainEmail: 'gwanyanyaobrien@gmail.com',
+  secondaryEmail: 'gwanyanyaobrien55@gmail.com',
+  phoneDisplay: '067 217 9797',
+  phoneLink: '+27672179797',
+  location: 'Steelpoort, South Africa',
+};
+
 export type Project = {
   name: string;
   description: string;

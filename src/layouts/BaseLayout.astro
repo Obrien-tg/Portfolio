@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { contact } from '../data';
 import '../styles/global.css';
 const { title, description, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
@@ -12,6 +13,13 @@ const jsonLd = {
   description: 'Websites, apps, and digital tools for individuals and small businesses.',
   url: Astro.site?.toString(),
   image: ogImage.toString(),
+  email: contact.mainEmail,
+  telephone: contact.phoneLink,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Steelpoort',
+    addressCountry: 'ZA',
+  },
   founder: { '@type': 'Person', name: 'Obrien Takunda Gwanyanya' },
   sameAs: ['https://github.com/Obrien-tg', 'https://x.com/Obrien_tg'],
 };

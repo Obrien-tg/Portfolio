@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionIntro from '../components/SectionIntro.astro';
+import { contact } from '../data';
 ---
 
 <BaseLayout title="About | Obrien TG" description="Meet Obrien: a curious developer who enjoys understanding how things fit together and turning ideas into useful digital tools.">
@@ -34,7 +35,9 @@ import SectionIntro from '../components/SectionIntro.astro';
     </blockquote>
     <p class="mt-8 font-display text-lg font-semibold text-ice">Curious by nature. Building for freedom.</p>
     <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
-      <a class="hover:text-ice" href="mailto:gwanyanyaobrien55@gmail.com">Email me</a>
+      <a class="hover:text-ice" href={`mailto:${contact.mainEmail}`}>Email me</a>
+      <a class="hover:text-ice" href={`tel:${contact.phoneLink}`}>{contact.phoneDisplay}</a>
+      <span>{contact.location}</span>
       <a class="hover:text-ice" href="https://github.com/Obrien-tg" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       <a class="hover:text-ice" href="https://x.com/Obrien_tg" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a>
     </div>

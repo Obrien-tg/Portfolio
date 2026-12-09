@@ -7,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="I help people and small businesses turn ideas into useful websites, apps, and digital tools, with clear communication and thoughtful work."
 >
   <section class="grid min-h-[65vh] items-center gap-12 md:grid-cols-[1.2fr_.8fr]">
-    <div>
+    <div class="animate-fade-up">
       <p class="mb-4 text-sm font-semibold uppercase tracking-[.2em] text-ice">✦ A direction to build toward</p>
       <h1 class="font-display text-5xl font-semibold leading-tight text-white sm:text-7xl">Good ideas deserve to become real things.</h1>
       <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">I'm Obrien. I build websites, apps, and digital tools for people with something they want to bring into the world, whether that's a small business finding its feet online or an idea ready to take its first step.</p>
@@ -19,18 +19,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="mt-5 text-sm italic text-slate-400">A wave in the ocean.</p>
       <p class="mt-2 text-sm text-slate-300">Curious by nature. Building for freedom.</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a class="rounded-lg bg-ice px-5 py-3 font-semibold text-ink hover:bg-white" href="/work/">Explore my work</a>
-        <a class="rounded-lg border border-slate-600 px-5 py-3 font-semibold text-white hover:border-ice" href="/contact/">Tell me what you're building</a>
+        <a class="interactive-button rounded-lg bg-ice px-5 py-3 font-semibold text-ink hover:bg-white" href="/work/">Explore my work</a>
+        <a class="interactive-button rounded-lg border border-slate-600 px-5 py-3 font-semibold text-white hover:border-ice" href="/contact/">Tell me what you're building</a>
       </div>
       <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-800 pt-4 text-xs text-slate-400">
         <span>Real projects</span><span class="text-slate-600" aria-hidden="true">·</span><span>Live demos where available</span><span class="text-slate-600" aria-hidden="true">·</span><span>Honest about what I've built</span>
       </div>
     </div>
-    <img src="/images/hero.webp" alt="Portrait of Obrien Takunda Gwanyanya" class="mx-auto w-full max-w-sm rounded-3xl border border-slate-700 shadow-2xl" loading="eager" fetchpriority="high" />
+    <img src="/images/hero.webp" alt="Illustration of an astronaut in a spacesuit" class="animate-fade-up mx-auto w-full max-w-sm rounded-3xl border border-slate-700 shadow-2xl" style="--stagger-index: 1" loading="eager" fetchpriority="high" />
   </section>
   <section class="mt-16 grid gap-6 border-t border-slate-800 pt-10 sm:grid-cols-3">
-    <div><h2 class="font-display text-lg font-semibold text-white">Start with the problem</h2><p class="mt-2 text-sm leading-7 text-slate-400">We get clear on what you need before deciding what to build.</p></div>
-    <div><h2 class="font-display text-lg font-semibold text-white">Make it useful</h2><p class="mt-2 text-sm leading-7 text-slate-400">The goal is a site or tool that serves real people, not just a nice screenshot.</p></div>
-    <div><h2 class="font-display text-lg font-semibold text-white">Keep moving forward</h2><p class="mt-2 text-sm leading-7 text-slate-400">Thoughtful choices, honest updates, and room to improve as your needs change.</p></div>
+    <div class="animate-fade-up" style="--stagger-index: 0"><h2 class="font-display text-lg font-semibold text-white">Start with the problem</h2><p class="mt-2 text-sm leading-7 text-slate-400">We get clear on what you need before deciding what to build.</p></div>
+    <div class="animate-fade-up" style="--stagger-index: 1"><h2 class="font-display text-lg font-semibold text-white">Make it useful</h2><p class="mt-2 text-sm leading-7 text-slate-400">The goal is a site or tool that serves real people, not just a nice screenshot.</p></div>
+    <div class="animate-fade-up" style="--stagger-index: 2"><h2 class="font-display text-lg font-semibold text-white">Keep moving forward</h2><p class="mt-2 text-sm leading-7 text-slate-400">Thoughtful choices, honest updates, and room to improve as your needs change.</p></div>
   </section>
 </BaseLayout>

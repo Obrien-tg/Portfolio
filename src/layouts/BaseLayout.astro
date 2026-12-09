@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { contact } from '../data';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 const { title, description, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
@@ -27,6 +28,7 @@ const jsonLd = {
 <!doctype html>
 <html lang="en">
   <head>
+    <ClientRouter />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="theme-color" content="#07111f" />
@@ -56,7 +58,7 @@ const jsonLd = {
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ice focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
     <Header />
-    <main id="main" class="mx-auto w-full max-w-6xl px-5 pb-20 pt-12 md:pt-20"><slot /></main>
+    <main id="main" transition:name="page-content" class="mx-auto w-full max-w-6xl px-5 pb-20 pt-12 md:pt-20"><slot /></main>
     <Footer />
   </body>
 </html>

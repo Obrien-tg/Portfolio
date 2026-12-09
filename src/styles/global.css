@@ -6,4 +6,53 @@
 html { scroll-behavior: smooth; }
 body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradient(circle at 75% 0%, rgba(73,154,190,.14), transparent 32rem); }
 :focus-visible { @apply outline-none ring-2 ring-ice ring-offset-2 ring-offset-ink; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 600ms cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: calc(var(--stagger-index, 0) * 85ms);
+}
+
+.interactive-button {
+  @apply transition duration-200 ease-out active:scale-[.98] hover:brightness-110;
+}
+
+.mobile-menu::details-content,
+.faq-item::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 220ms ease, content-visibility 220ms allow-discrete;
+}
+
+.mobile-menu[open]::details-content,
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+
+.mobile-menu-chevron,
+.faq-chevron {
+  transition: transform 200ms ease;
+}
+
+.mobile-menu[open] .mobile-menu-chevron,
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: .01ms !important;
+  }
+}

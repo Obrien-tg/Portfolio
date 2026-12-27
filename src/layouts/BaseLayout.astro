@@ -7,7 +7,7 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 const { title, description, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
-const ogImage = new URL('/images/og.png?v=2', Astro.site ?? Astro.url);
+const ogImage = new URL('/images/og.png?v=3', Astro.site ?? Astro.url);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',

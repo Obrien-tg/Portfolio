@@ -64,7 +64,7 @@ const jsonLd = {
     <div class="orb orb-2" aria-hidden="true"></div>
     <div class="orb orb-3" aria-hidden="true"></div>
 
-    <!-- Splash -->
+    <!-- Splash (only shown on first full load) -->
     <div id="splash" class="splash" aria-hidden="true" hidden>
       <div class="splash-content">
         <span class="splash-mark"><StarMark class="h-12 w-12" /></span>
@@ -117,12 +117,24 @@ const jsonLd = {
       };
 
       const finishSplash = () => {
-        if (document.documentElement.dataset.splash === 'done') return;
         document.documentElement.dataset.splash = 'done';
+        document.body.classList.remove('splash-on');
+        const splash = document.getElementById('splash');
+        if (splash) {
+          splash.classList.add('splash-out');
+          splash.hidden = true;
+          setTimeout(() => splash.remove(), 400);
+        }
         document.dispatchEvent(new CustomEvent('splash-done'));
       };
 
       const initSplash = () => {
+        // Never show splash on client-side navigations or if already seen
+        if (document.documentElement.dataset.splash === 'done' || sessionStorage.getItem('splash-seen')) {
+          finishSplash();
+          return;
+        }
+
         const splash = document.getElementById('splash');
         if (!splash) {
           finishSplash();
@@ -130,7 +142,7 @@ const jsonLd = {
         }
 
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduced || sessionStorage.getItem('splash-seen')) {
+        if (reduced) {
           splash.remove();
           finishSplash();
           return;
@@ -140,11 +152,8 @@ const jsonLd = {
         document.body.classList.add('splash-on');
 
         const end = () => {
-          splash.classList.add('splash-out');
-          document.body.classList.remove('splash-on');
           sessionStorage.setItem('splash-seen', '1');
           finishSplash();
-          setTimeout(() => splash.remove(), 500);
         };
 
         const timer = setTimeout(end, 1200);
@@ -152,7 +161,7 @@ const jsonLd = {
         splash.addEventListener('click', () => {
           clearTimeout(timer);
           end();
-        });
+        }, { once: true });
 
         const onKey = (e: KeyboardEvent) => {
           if (['Escape', 'Enter', ' '].includes(e.key)) {
@@ -164,9 +173,18 @@ const jsonLd = {
         window.addEventListener('keydown', onKey);
       };
 
-      initSplash();
+      // Run once on initial load
+      if (!document.documentElement.dataset.splash) {
+        initSplash();
+      }
+
       setupScrollReveals();
-      document.addEventListener('astro:page-load', setupScrollReveals);
+
+      // On every client-side navigation, ensure splash is fully cleared
+      document.addEventListener('astro:page-load', () => {
+        finishSplash();
+        setupScrollReveals();
+      });
     </script>
   </body>
 </html>

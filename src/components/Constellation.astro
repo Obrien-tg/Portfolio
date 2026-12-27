@@ -1,0 +1,180 @@
+---
+const points: Array<[number, number]> = [
+  [72, 196],
+  [110, 158],
+  [146, 176],
+  [188, 140],
+  [220, 92],
+  [262, 104],
+  [246, 158],
+];
+const edges = [
+  [0, 1],
+  [1, 2],
+  [2, 3],
+  [3, 4],
+  [4, 5],
+  [5, 6],
+  [6, 3],
+];
+const specks: Array<[number, number]> = [
+  [58, 78],
+  [292, 96],
+  [274, 246],
+  [64, 228],
+  [164, 36],
+];
+---
+
+<figure
+  class="constellation mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-3xl border border-slate-700 bg-ink shadow-2xl"
+  data-constellation
+  aria-label="A small constellation drawn in silver. One point keeps a slow orbit."
+>
+  <svg viewBox="0 0 320 320" class="h-full w-full" aria-hidden="true">
+    <circle class="c-ring" cx="160" cy="160" r="56" opacity="0.22"></circle>
+    <circle class="c-ring" cx="160" cy="160" r="96" opacity="0.16"></circle>
+    <circle class="c-ring" cx="160" cy="160" r="136" opacity="0.12"></circle>
+    {
+      specks.map(([x, y]) => (
+        <circle class="c-speck" cx={x} cy={y} r="1.15"></circle>
+      ))
+    }
+    {
+      edges.map(([a, b]) => (
+        <line
+          class="c-line"
+          x1={points[a][0]}
+          y1={points[a][1]}
+          x2={points[b][0]}
+          y2={points[b][1]}
+          data-from={a}
+          data-to={b}
+        />
+      ))
+    }
+    {points.map(([x, y], i) => <circle class="c-point" cx={x} cy={y} r="2.4" data-i={i} />)}
+    <g class="c-craft" transform="translate(160 24)">
+      <circle class="c-halo" r="9"></circle>
+      <circle class="c-traveler" r="3"></circle>
+    </g>
+  </svg>
+</figure>
+
+<style>
+  .c-ring { fill: none; stroke: #d5dee8; stroke-width: 0.75; }
+  .c-speck { fill: #d5dee8; opacity: 0.4; }
+  .c-line {
+    stroke: #c9d4e2;
+    stroke-width: 1;
+    stroke-linecap: round;
+    opacity: 0.72;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+  .c-point { fill: #f4f7fb; opacity: 0; }
+  .c-halo { fill: #8be9fd; opacity: 0.2; }
+  .c-traveler { fill: #8be9fd; }
+  .c-craft { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .c-line { stroke-dashoffset: 0; }
+    .c-point { opacity: 1; }
+    .c-craft { opacity: 1; }
+  }
+</style>
+
+<script>
+  const points: Array<[number, number]> = [
+    [72, 196],
+    [110, 158],
+    [146, 176],
+    [188, 140],
+    [220, 92],
+    [262, 104],
+    [246, 158],
+  ];
+
+  function place(craft: SVGGElement, x: number, y: number) {
+    craft.setAttribute('transform', `translate(${x} ${y})`);
+  }
+
+  function tween(ms: number, step: (t: number) => void) {
+    return new Promise<void>((resolve) => {
+      const start = performance.now();
+      const frame = (now: number) => {
+        const t = Math.min(1, (now - start) / ms);
+        step(1 - (1 - t) ** 3);
+        if (t < 1) requestAnimationFrame(frame);
+        else resolve();
+      };
+      requestAnimationFrame(frame);
+    });
+  }
+
+  async function draw(root: HTMLElement) {
+    const lines = [...root.querySelectorAll<SVGLineElement>('.c-line')];
+    const dots = [...root.querySelectorAll<SVGCircleElement>('.c-point')];
+    const craft = root.querySelector<SVGGElement>('.c-craft');
+    if (!craft) return;
+    const show = (index: number) => {
+      const dot = dots.find((node) => node.dataset.i === String(index));
+      if (dot) dot.style.opacity = '1';
+    };
+    const first = Number(lines[0]?.dataset.from ?? 0);
+    show(first);
+    place(craft, points[first][0], points[first][1]);
+    craft.style.opacity = '1';
+
+    for (const line of lines) {
+      const from = Number(line.dataset.from);
+      const to = Number(line.dataset.to);
+      const length = Math.hypot(points[to][0] - points[from][0], points[to][1] - points[from][1]);
+      line.style.strokeDasharray = String(length);
+      line.style.strokeDashoffset = String(length);
+      await tween(620, (t) => {
+        line.style.strokeDashoffset = String(length * (1 - t));
+        place(
+          craft,
+          points[from][0] + (points[to][0] - points[from][0]) * t,
+          points[from][1] + (points[to][1] - points[from][1]) * t,
+        );
+      });
+      show(to);
+      await tween(70, () => {});
+    }
+
+    const last = points[Number(lines.at(-1)?.dataset.to ?? 0)];
+    let angle = Math.atan2(last[1] - 160, last[0] - 160);
+    const radius = 136;
+    const ring = [160 + Math.cos(angle) * radius, 160 + Math.sin(angle) * radius] as const;
+    await tween(700, (t) => {
+      place(craft, last[0] + (ring[0] - last[0]) * t, last[1] + (ring[1] - last[1]) * t);
+    });
+
+    const origin = performance.now();
+    const spin = (now: number) => {
+      if (!root.isConnected) return;
+      const turn = angle + ((now - origin) / 22000) * Math.PI * 2;
+      place(craft, 160 + Math.cos(turn) * radius, 160 + Math.sin(turn) * radius);
+      requestAnimationFrame(spin);
+    };
+    requestAnimationFrame(spin);
+  }
+
+  function boot() {
+    const root = document.querySelector<HTMLElement>('[data-constellation]');
+    if (!root || root.dataset.drew === '1') return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    const start = () => {
+      if (root.dataset.drew === '1') return;
+      root.dataset.drew = '1';
+      void draw(root);
+    };
+    if (document.documentElement.dataset.splash === 'done') start();
+    else document.addEventListener('splash-done', start, { once: true });
+  }
+
+  boot();
+  document.addEventListener('astro:page-load', boot);
+</script>

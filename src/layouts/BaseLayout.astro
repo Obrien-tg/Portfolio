@@ -56,6 +56,11 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
+    <!-- Soft floating background orbs -->
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+    <div class="orb orb-3" aria-hidden="true"></div>
+
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-spark focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
     <Header />
     <main id="main" transition:name="page-content" class="mx-auto w-full max-w-6xl px-5 pb-20 pt-12 md:pt-20"><slot /></main>
@@ -83,7 +88,7 @@ const jsonLd = {
           }
         }, { threshold: 0.12 });
 
-        document.querySelectorAll<HTMLElement>('.animate-fade-up').forEach((element) => {
+        document.querySelectorAll<HTMLElement>('.animate-fade-up, .heading-reveal').forEach((element) => {
           revealObserver?.observe(element);
         });
       };

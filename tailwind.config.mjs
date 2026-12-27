@@ -7,11 +7,11 @@ export default {
         ink: '#07111f', // deep navy
         panel: '#0d1b2e',
         ice: '#e8eef5', // bright silver
-        spark: '#c7d2de', // silver accent (replaces cyan)
+        spark: '#8be9fd', // cyan accent (kept for life)
         metal: '#d5dee8', // primary silver
         'metal-bright': '#f4f7fb',
         'metal-deep': '#8a97a8',
-        polar: '#a8b8c8', // muted silver-blue
+        polar: '#a8b8c8',
         silver: '#c7d2de',
         frost: '#eaf3fb',
       },

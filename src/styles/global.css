@@ -4,7 +4,7 @@
 
 :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; interpolate-size: allow-keywords; }
 html { scroll-behavior: smooth; }
-body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradient(circle at 75% 0%, rgba(139,233,253,.14), transparent 32rem); }
+body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradient(circle at 75% 0%, rgba(199,210,222,.12), transparent 32rem); }
 :focus-visible { @apply outline-none ring-2 ring-spark ring-offset-2 ring-offset-ink; }
 
 /* Splash */
@@ -44,7 +44,7 @@ body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradie
   width: 0;
   height: 1px;
   margin: 1.25rem auto 0;
-  background: linear-gradient(90deg, transparent, #8be9fd, transparent);
+  background: linear-gradient(90deg, transparent, #c7d2de, transparent);
   animation: line-grow 600ms 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 .splash-tag {
@@ -52,7 +52,7 @@ body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradie
   font-size: 0.85rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #64748b;
+  color: #8a97a8;
   opacity: 0;
   animation: fade-in 400ms 500ms ease forwards;
 }
@@ -79,21 +79,21 @@ body.splash-on > :not(.splash):not(.orb) {
   pointer-events: none;
 }
 
-/* Soft floating background orbs */
+/* Soft floating background orbs — now silver */
 .orb {
   position: fixed;
   border-radius: 50%;
   filter: blur(110px);
   pointer-events: none;
   z-index: -1;
-  opacity: 0.4;
+  opacity: 0.35;
   animation: float 32s ease-in-out infinite;
 }
 
 .orb-1 {
   width: 50rem;
   height: 50rem;
-  background: rgba(139, 233, 253, 0.6);
+  background: rgba(199, 210, 222, 0.45);
   top: -18%;
   right: -12%;
   animation-delay: 0s;
@@ -102,7 +102,7 @@ body.splash-on > :not(.splash):not(.orb) {
 .orb-2 {
   width: 40rem;
   height: 40rem;
-  background: rgba(213, 222, 232, 0.32);
+  background: rgba(213, 222, 232, 0.28);
   bottom: -12%;
   left: -10%;
   animation-delay: -16s;
@@ -111,11 +111,11 @@ body.splash-on > :not(.splash):not(.orb) {
 .orb-3 {
   width: 30rem;
   height: 30rem;
-  background: rgba(139, 233, 253, 0.45);
+  background: rgba(232, 238, 245, 0.35);
   top: 30%;
   left: 20%;
   animation-delay: -8s;
-  opacity: 0.3;
+  opacity: 0.25;
 }
 
 @keyframes float {
@@ -182,20 +182,17 @@ body.splash-on > :not(.splash):not(.orb) {
 }
 
 
-/* Link system
-   Hierarchy: brand mark, navigation, inline text links, footer links, and button links.
-   Text links keep a quiet resting underline so they are not identified by colour alone,
-   then draw a spark underline from the left on hover and keyboard focus. */
+/* Link system — silver underlines and hover */
 
 .brand-link {
   border-radius: 0.5rem;
   transition: color 180ms ease;
 }
 .brand-link:hover {
-  color: #c9d4e2;
+  color: #e8eef5;
 }
 .brand-link:hover .brand-mark {
-  filter: drop-shadow(0 0 8px rgba(139, 233, 253, 0.55));
+  filter: drop-shadow(0 0 8px rgba(199, 210, 222, 0.55));
 }
 
 .nav-link {
@@ -212,7 +209,7 @@ body.splash-on > :not(.splash):not(.orb) {
   bottom: 0.28rem;
   height: 1.5px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #c9d4e2, #8be9fd);
+  background: linear-gradient(90deg, #c7d2de, #e8eef5);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -220,7 +217,7 @@ body.splash-on > :not(.splash):not(.orb) {
 }
 .nav-link:hover,
 .nav-link:focus-visible {
-  color: #8be9fd;
+  color: #e8eef5;
 }
 .nav-link:hover::after,
 .nav-link:focus-visible::after,
@@ -228,11 +225,11 @@ body.splash-on > :not(.splash):not(.orb) {
   transform: scaleX(1);
 }
 .nav-link[aria-current="page"] {
-  color: #c9d4e2;
+  color: #e8eef5;
   font-weight: 500;
 }
 .nav-link[aria-current="page"]::after {
-  background: #8be9fd;
+  background: #c7d2de;
 }
 
 .nav-link-mobile::after {
@@ -247,11 +244,11 @@ body.splash-on > :not(.splash):not(.orb) {
   display: block;
   width: fit-content;
   max-width: 100%;
-  color: #c9d4e2;
+  color: #c7d2de;
   text-decoration: none;
   background-image:
-    linear-gradient(rgba(201, 212, 226, 0.42), rgba(201, 212, 226, 0.42)),
-    linear-gradient(#8be9fd, #8be9fd);
+    linear-gradient(rgba(199, 210, 222, 0.42), rgba(199, 210, 222, 0.42)),
+    linear-gradient(#e8eef5, #e8eef5);
   background-repeat: no-repeat;
   background-position: 0 calc(100% - 0.02em), 0 calc(100% - 0.02em);
   background-size: 100% 1px, 0% 1.5px;
@@ -262,20 +259,20 @@ body.splash-on > :not(.splash):not(.orb) {
 .text-link:focus-visible,
 .footer-link:hover,
 .footer-link:focus-visible {
-  color: #8be9fd;
+  color: #f4f7fb;
   background-size: 100% 1px, 100% 1.5px;
 }
 
 .text-link-muted {
-  color: #94a3b8;
+  color: #8a97a8;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.55), rgba(148, 163, 184, 0.55)),
-    linear-gradient(#8be9fd, #8be9fd);
+    linear-gradient(rgba(138, 151, 168, 0.55), rgba(138, 151, 168, 0.55)),
+    linear-gradient(#c7d2de, #c7d2de);
 }
 
 .footer-link {
   display: inline-block;
-  color: #c9d4e2;
+  color: #c7d2de;
 }
 
 .link-arrow {
@@ -291,7 +288,7 @@ a:focus-visible .link-arrow {
   @apply transition duration-200 ease-out active:scale-[.98] hover:brightness-110;
 }
 .interactive-button:hover {
-  box-shadow: 0 0 0 1px rgba(139, 233, 253, 0.28);
+  box-shadow: 0 0 0 1px rgba(199, 210, 222, 0.35);
 }
 
 .mobile-menu::details-content,

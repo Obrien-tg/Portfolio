@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import StarMark from '../components/StarMark.astro';
 import { contact } from '../data';
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
@@ -64,7 +65,7 @@ const jsonLd = {
     <!-- Splash -->
     <div id="splash" class="splash" aria-hidden="true" hidden>
       <div class="splash-content">
-        <span class="splash-mark">✦</span>
+        <span class="splash-mark"><StarMark class="h-12 w-12" /></span>
         <h1 class="splash-name">Obrien TG</h1>
         <div class="splash-line"></div>
         <p class="splash-tag">Websites · Apps · Digital tools</p>
@@ -107,19 +108,29 @@ const jsonLd = {
           const rect = element.getBoundingClientRect();
           const isInView = rect.top < window.innerHeight * 0.9 && rect.bottom > 0;
           if (isInView) {
-            element.classList.add('is-visible');
+            element.classList.add('is-visible', 'is-settled');
             revealObserver?.unobserve(element);
           }
         });
       };
 
+      const finishSplash = () => {
+        if (document.documentElement.dataset.splash === 'done') return;
+        document.documentElement.dataset.splash = 'done';
+        document.dispatchEvent(new CustomEvent('splash-done'));
+      };
+
       const initSplash = () => {
         const splash = document.getElementById('splash');
-        if (!splash) return;
+        if (!splash) {
+          finishSplash();
+          return;
+        }
 
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduced || sessionStorage.getItem('splash-seen')) {
           splash.remove();
+          finishSplash();
           return;
         }
 
@@ -130,6 +141,7 @@ const jsonLd = {
           splash.classList.add('splash-out');
           document.body.classList.remove('splash-on');
           sessionStorage.setItem('splash-seen', '1');
+          finishSplash();
           setTimeout(() => splash.remove(), 500);
         };
 

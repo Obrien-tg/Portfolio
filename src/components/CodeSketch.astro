@@ -2,8 +2,7 @@
 const initial = `<span class="k">type</span><span class="i"> Direction</span><span class="p"> = </span><span class="s">"north"</span><span class="p">\n\n</span><span class="k">export function</span><span class="i"> build</span><span class="p">(</span><span class="i">idea</span><span class="p">: </span><span class="k">string</span><span class="p">) {\n  </span><span class="k">return</span><span class="p"> {\n    </span><span class="i">from</span><span class="p">: </span><span class="i">idea</span><span class="p">,\n    </span><span class="i">toward</span><span class="p">: </span><span class="s">"something real"</span><span class="p">,\n  }\n}</span>`;
 ---
 <figure
-  class="code-sketch animate-fade-up mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-slate-700 bg-ink shadow-2xl"
-  style="--stagger-index: 1"
+  class="code-sketch mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-slate-700 bg-ink shadow-2xl"
   data-code-sketch
   aria-label="A live TypeScript sketch. A function takes an idea and points it toward something real."
 >
@@ -93,10 +92,8 @@ const initial = `<span class="k">type</span><span class="i"> Direction</span><sp
     const tick = (i: number) => {
       paint(code, i);
       if (i < chars.length) {
-        const delay = chars[i][1] === '\n' ? 160 : 28;
+        const delay = chars[i][1] === '\n' ? 140 : 26;
         timer = window.setTimeout(() => tick(i + 1), delay);
-      } else {
-        timer = window.setTimeout(() => tick(0), 2800);
       }
     };
     tick(0);
@@ -105,11 +102,16 @@ const initial = `<span class="k">type</span><span class="i"> Direction</span><sp
 
   function boot() {
     document.querySelectorAll<HTMLElement>('[data-code-sketch]').forEach((root) => {
-      running.get(root)?.();
+      if (root.dataset.typed === '1') return;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce) return;
-      const timer = window.setTimeout(() => mount(root), 2400);
-      running.set(root, () => window.clearTimeout(timer));
+      const start = () => {
+        if (root.dataset.typed === '1') return;
+        root.dataset.typed = '1';
+        mount(root);
+      };
+      if (document.documentElement.dataset.splash === 'done') start();
+      else document.addEventListener('splash-done', start, { once: true });
     });
   }
 

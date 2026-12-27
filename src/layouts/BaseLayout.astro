@@ -55,11 +55,20 @@ const jsonLd = {
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body>
+  <body class="page-enter">
     <!-- Soft floating background orbs -->
     <div class="orb orb-1" aria-hidden="true"></div>
     <div class="orb orb-2" aria-hidden="true"></div>
     <div class="orb orb-3" aria-hidden="true"></div>
+
+    <!-- Subtle splash (session only) -->
+    <div id="splash" class="splash" aria-hidden="true" hidden>
+      <div class="splash-inner">
+        <p class="splash-mark">✦</p>
+        <h1 class="splash-title">Obrien TG</h1>
+        <p class="splash-sub">Websites, apps & digital tools</p>
+      </div>
+    </div>
 
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-spark focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
     <Header />
@@ -76,7 +85,6 @@ const jsonLd = {
           window.matchMedia('(prefers-reduced-motion: reduce)').matches
         ) {
           document.documentElement.classList.remove('has-scroll-reveal');
-          // Make sure headings are visible
           document.querySelectorAll('.heading-reveal').forEach((el) => {
             el.classList.add('is-visible');
           });
@@ -95,7 +103,6 @@ const jsonLd = {
         document.querySelectorAll<HTMLElement>('.animate-fade-up, .heading-reveal').forEach((element) => {
           revealObserver?.observe(element);
 
-          // Immediately reveal elements already in the viewport
           const rect = element.getBoundingClientRect();
           const isInView = rect.top < window.innerHeight * 0.9 && rect.bottom > 0;
           if (isInView) {
@@ -105,8 +112,51 @@ const jsonLd = {
         });
       };
 
+      const initSplash = () => {
+        const splash = document.getElementById('splash');
+        if (!splash) return;
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const seen = sessionStorage.getItem('splash-seen');
+
+        if (prefersReduced || seen) {
+          splash.remove();
+          document.body.classList.add('splash-done');
+          return;
+        }
+
+        splash.hidden = false;
+        document.body.classList.add('splash-active');
+
+        const dismiss = () => {
+          splash.classList.add('splash-out');
+          document.body.classList.remove('splash-active');
+          document.body.classList.add('splash-done');
+          sessionStorage.setItem('splash-seen', '1');
+          setTimeout(() => splash.remove(), 600);
+        };
+
+        // Auto dismiss
+        const timer = setTimeout(dismiss, 1400);
+
+        // Manual dismiss
+        splash.addEventListener('click', () => {
+          clearTimeout(timer);
+          dismiss();
+        });
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+            clearTimeout(timer);
+            dismiss();
+          }
+        }, { once: true });
+      };
+
+      initSplash();
       setupScrollReveals();
-      document.addEventListener('astro:page-load', setupScrollReveals);
+      document.addEventListener('astro:page-load', () => {
+        setupScrollReveals();
+      });
     </script>
   </body>
 </html>

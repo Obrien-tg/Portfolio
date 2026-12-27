@@ -17,7 +17,10 @@ const thanksUrl = new URL('/contact/thanks/', Astro.site ?? Astro.url).toString(
     <aside class="space-y-5">
       <div><h2 class="font-display text-lg font-semibold text-white">What happens next?</h2><p class="mt-2 text-sm leading-7 text-slate-400">I'll read what you've shared and use it to understand the goal, ask any useful questions, and discuss a realistic next step. Sending a message doesn't commit you to a project.</p></div>
       <div>
-        <h2 class="font-display text-lg font-semibold text-white">Get in touch</h2>
+        <div class="flex items-center gap-3">
+          <img src="/images/obrien.jpg" alt="Obrien Takunda Gwanyanya" class="h-16 w-16 shrink-0 rounded-2xl border border-slate-800 object-cover" width="128" height="128" />
+          <h2 class="font-display text-lg font-semibold text-white">Get in touch</h2>
+        </div>
         <div class="mt-3 space-y-2 text-sm">
           <a class="block text-ice underline underline-offset-4 hover:text-white" href={`mailto:${contact.mainEmail}`}>{contact.mainEmail}</a>
           <a class="block text-slate-400 underline underline-offset-4 hover:text-ice" href={`mailto:${contact.secondaryEmail}`}>{contact.secondaryEmail}</a>
@@ -38,7 +41,7 @@ const thanksUrl = new URL('/contact/thanks/', Astro.site ?? Astro.url).toString(
       <div><label class="font-medium text-white" for="context">What do you have in mind? <span class="text-slate-500">(optional)</span></label><select id="context" name="project-context" class="mt-2 w-full rounded-lg border border-slate-700 bg-ink px-4 py-3 text-white"><option value="">Choose the closest fit</option><option value="New website">A new website</option><option value="Website improvements">Improve an existing website</option><option value="App or digital tool">An app or digital tool</option><option value="Maintenance or fixes">Maintenance or fixes</option><option value="Not sure yet">I'm still figuring it out</option><option value="Other">Something else</option></select></div>
       <div><label class="font-medium text-white" for="message">Tell me a little about it</label><textarea required id="message" name="message" rows="6" placeholder="What are you trying to do? Who is it for? What's the main thing you need help with?" class="mt-2 w-full rounded-lg border border-slate-700 bg-ink px-4 py-3 text-white"></textarea></div>
       <p class="text-xs leading-6 text-slate-500">I'll use these details only to respond to your enquiry. Please don't include passwords or other sensitive information.</p>
-      <button class="interactive-button rounded-lg bg-ice px-5 py-3 font-semibold text-ink hover:bg-white" type="submit">Send your message</button>
+      <button class="interactive-button rounded-lg bg-spark px-5 py-3 font-semibold text-ink hover:bg-white" type="submit">Send your message</button>
     </form>
   </div>
 </BaseLayout>

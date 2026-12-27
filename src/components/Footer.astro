@@ -1,8 +1,9 @@
 ---
 import { contact } from '../data';
+import StarMark from './StarMark.astro';
 ---
 <footer class="border-t border-slate-800 px-5 py-8 text-center text-sm text-slate-400">
-  <p class="font-display text-white"><span class="text-ice" aria-hidden="true">✦</span> A direction to build toward.</p>
+  <p class="inline-flex items-center justify-center gap-2 font-display text-white"><StarMark class="h-4 w-4" /> A direction to build toward.</p>
   <p class="mt-2">Made thoughtfully by Obrien TG.</p>
   <p class="mt-2">
     <a class="text-ice underline-offset-4 hover:underline" href={`mailto:${contact.mainEmail}`}>{contact.mainEmail}</a>

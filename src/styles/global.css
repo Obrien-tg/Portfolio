@@ -4,8 +4,8 @@
 
 :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; interpolate-size: allow-keywords; }
 html { scroll-behavior: smooth; }
-body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradient(circle at 75% 0%, rgba(73,154,190,.14), transparent 32rem); }
-:focus-visible { @apply outline-none ring-2 ring-ice ring-offset-2 ring-offset-ink; }
+body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradient(circle at 75% 0%, rgba(139,233,253,.14), transparent 32rem); }
+:focus-visible { @apply outline-none ring-2 ring-spark ring-offset-2 ring-offset-ink; }
 
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(12px); }

@@ -1,62 +1,46 @@
 ---
-const points: Array<[number, number]> = [
-  [72, 196],
-  [110, 158],
-  [146, 176],
-  [188, 140],
-  [220, 92],
-  [262, 104],
-  [246, 158],
-];
-const edges = [
-  [0, 1],
-  [1, 2],
-  [2, 3],
-  [3, 4],
-  [4, 5],
-  [5, 6],
-  [6, 3],
+const strokes = [
+  "M 72 108 C 87.5 108 100 130.4 100 158 C 100 185.6 87.5 208 72 208 C 56.5 208 44 185.6 44 158 C 44 130.4 56.5 108 72 108",
+  "M 160 108 C 156 142 164 176 160 208",
+  "M 132 131 C 146 124 174 124 188 131",
+  "M 274 136 C 274 116 262 108 246 108 C 224 108 214 128 214 158 C 214 190 226 208 246 208 C 266 208 274 186 274 158 L 246 158",
 ];
 const specks: Array<[number, number]> = [
-  [58, 78],
-  [292, 96],
-  [274, 246],
-  [64, 228],
-  [164, 36],
+  [54, 64],
+  [108, 58],
+  [168, 48],
+  [236, 56],
+  [292, 78],
+  [300, 132],
+  [286, 248],
+  [214, 262],
+  [132, 254],
+  [62, 236],
+  [40, 120],
+  [248, 40],
+  [96, 250],
+  [312, 196],
 ];
 ---
 
 <figure
   class="constellation mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-3xl border border-slate-700 bg-ink shadow-2xl"
   data-constellation
-  aria-label="A small constellation drawn in silver. One point keeps a slow orbit."
+  aria-label="Stars. A moving point writes the initials OTG, for Obrien Takunda Gwanyanya."
 >
   <svg viewBox="0 0 320 320" class="h-full w-full" aria-hidden="true">
     <circle class="c-ring" cx="160" cy="160" r="56" opacity="0.22"></circle>
     <circle class="c-ring" cx="160" cy="160" r="96" opacity="0.16"></circle>
     <circle class="c-ring" cx="160" cy="160" r="136" opacity="0.12"></circle>
+    {specks.map(([x, y]) => <circle class="c-speck" cx={x} cy={y} r="1.15"></circle>)}
     {
-      specks.map(([x, y]) => (
-        <circle class="c-speck" cx={x} cy={y} r="1.15"></circle>
+      strokes.map((d) => (
+        <path class="c-stroke" d={d}></path>
       ))
     }
-    {
-      edges.map(([a, b]) => (
-        <line
-          class="c-line"
-          x1={points[a][0]}
-          y1={points[a][1]}
-          x2={points[b][0]}
-          y2={points[b][1]}
-          data-from={a}
-          data-to={b}
-        />
-      ))
-    }
-    {points.map(([x, y], i) => <circle class="c-point" cx={x} cy={y} r="2.4" data-i={i} />)}
     <g class="c-craft" transform="translate(160 24)">
       <circle class="c-halo" r="9"></circle>
-      <circle class="c-traveler" r="3"></circle>
+      <circle class="c-traveler" r="3.1"></circle>
     </g>
   </svg>
 </figure>
@@ -64,40 +48,26 @@ const specks: Array<[number, number]> = [
 <style>
   .c-ring { fill: none; stroke: #d5dee8; stroke-width: 0.75; }
   .c-speck { fill: #d5dee8; opacity: 0.4; }
-  .c-line {
+  .c-stroke {
+    fill: none;
     stroke: #c9d4e2;
-    stroke-width: 1;
+    stroke-width: 1.15;
     stroke-linecap: round;
-    opacity: 0.72;
+    stroke-linejoin: round;
+    opacity: 0.8;
     stroke-dasharray: 1000;
     stroke-dashoffset: 1000;
   }
-  .c-point { fill: #f4f7fb; opacity: 0; }
-  .c-halo { fill: #8be9fd; opacity: 0.2; }
+  .c-halo { fill: #8be9fd; opacity: 0.22; }
   .c-traveler { fill: #8be9fd; }
   .c-craft { opacity: 0; }
   @media (prefers-reduced-motion: reduce) {
-    .c-line { stroke-dashoffset: 0; }
-    .c-point { opacity: 1; }
+    .c-stroke { stroke-dashoffset: 0; }
     .c-craft { opacity: 1; }
   }
 </style>
 
 <script>
-  const points: Array<[number, number]> = [
-    [72, 196],
-    [110, 158],
-    [146, 176],
-    [188, 140],
-    [220, 92],
-    [262, 104],
-    [246, 158],
-  ];
-
-  function place(craft: SVGGElement, x: number, y: number) {
-    craft.setAttribute('transform', `translate(${x} ${y})`);
-  }
-
   function tween(ms: number, step: (t: number) => void) {
     return new Promise<void>((resolve) => {
       const start = performance.now();
@@ -111,51 +81,83 @@ const specks: Array<[number, number]> = [
     });
   }
 
-  async function draw(root: HTMLElement) {
-    const lines = [...root.querySelectorAll<SVGLineElement>('.c-line')];
-    const dots = [...root.querySelectorAll<SVGCircleElement>('.c-point')];
+  function prepare(root: HTMLElement) {
+    const paths = [...root.querySelectorAll<SVGPathElement>('.c-stroke')];
+    return paths.map((path) => {
+      const length = path.getTotalLength();
+      const nodes: SVGCircleElement[] = [];
+      const mark = (dist: number) => {
+        const point = path.getPointAtLength(Math.min(dist, length));
+        const node = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        node.setAttribute('cx', String(point.x));
+        node.setAttribute('cy', String(point.y));
+        node.setAttribute('r', '1.35');
+        node.setAttribute('fill', '#d5dee8');
+        node.setAttribute('opacity', '0.45');
+        node.dataset.dist = String(Math.min(dist, length));
+        path.after(node);
+        nodes.push(node);
+      };
+      for (let dist = 0; dist <= length; dist += 34) mark(dist);
+      if (length % 34 > 8) mark(length);
+      path.style.strokeDasharray = String(length);
+      path.style.strokeDashoffset = String(length);
+      return { path, length, nodes };
+    });
+  }
+
+  function reveal(nodes: SVGCircleElement[], shown: number) {
+    for (const node of nodes) {
+      const on = Number(node.dataset.dist) <= shown + 0.4;
+      node.setAttribute('r', on ? '2.2' : '1.35');
+      node.setAttribute('fill', on ? '#f4f7fb' : '#d5dee8');
+      node.setAttribute('opacity', on ? '1' : '0.45');
+    }
+  }
+
+  function showFinished(root: HTMLElement) {
     const craft = root.querySelector<SVGGElement>('.c-craft');
-    if (!craft) return;
-    const show = (index: number) => {
-      const dot = dots.find((node) => node.dataset.i === String(index));
-      if (dot) dot.style.opacity = '1';
-    };
-    const first = Number(lines[0]?.dataset.from ?? 0);
-    show(first);
-    place(craft, points[first][0], points[first][1]);
+    for (const stroke of prepare(root)) {
+      stroke.path.style.strokeDashoffset = '0';
+      reveal(stroke.nodes, stroke.length);
+    }
+    craft?.setAttribute('transform', 'translate(160 24)');
+    if (craft) craft.style.opacity = '1';
+  }
+
+  async function draw(root: HTMLElement) {
+    const strokes = prepare(root);
+    const craft = root.querySelector<SVGGElement>('.c-craft');
+    if (!craft || strokes.length === 0) return;
+    const place = (x: number, y: number) => craft.setAttribute('transform', `translate(${x} ${y})`);
+    const first = strokes[0].path.getPointAtLength(0);
+    place(first.x, first.y);
     craft.style.opacity = '1';
 
-    for (const line of lines) {
-      const from = Number(line.dataset.from);
-      const to = Number(line.dataset.to);
-      const length = Math.hypot(points[to][0] - points[from][0], points[to][1] - points[from][1]);
-      line.style.strokeDasharray = String(length);
-      line.style.strokeDashoffset = String(length);
-      await tween(620, (t) => {
-        line.style.strokeDashoffset = String(length * (1 - t));
-        place(
-          craft,
-          points[from][0] + (points[to][0] - points[from][0]) * t,
-          points[from][1] + (points[to][1] - points[from][1]) * t,
-        );
+    for (const stroke of strokes) {
+      const ms = Math.max(420, stroke.length * 7);
+      await tween(ms, (t) => {
+        const shown = stroke.length * t;
+        stroke.path.style.strokeDashoffset = String(stroke.length - shown);
+        reveal(stroke.nodes, shown);
+        const point = stroke.path.getPointAtLength(shown);
+        place(point.x, point.y);
       });
-      show(to);
-      await tween(70, () => {});
+      await tween(90, () => {});
     }
 
-    const last = points[Number(lines.at(-1)?.dataset.to ?? 0)];
-    let angle = Math.atan2(last[1] - 160, last[0] - 160);
-    const radius = 136;
-    const ring = [160 + Math.cos(angle) * radius, 160 + Math.sin(angle) * radius] as const;
-    await tween(700, (t) => {
-      place(craft, last[0] + (ring[0] - last[0]) * t, last[1] + (ring[1] - last[1]) * t);
-    });
+    const last = strokes.at(-1);
+    if (!last || !root.isConnected) return;
+    const end = last.path.getPointAtLength(last.length);
+    const angle = Math.atan2(end.y - 160, end.x - 160);
+    const ring = [160 + Math.cos(angle) * 136, 160 + Math.sin(angle) * 136] as const;
+    await tween(700, (t) => place(end.x + (ring[0] - end.x) * t, end.y + (ring[1] - end.y) * t));
 
     const origin = performance.now();
     const spin = (now: number) => {
       if (!root.isConnected) return;
       const turn = angle + ((now - origin) / 22000) * Math.PI * 2;
-      place(craft, 160 + Math.cos(turn) * radius, 160 + Math.sin(turn) * radius);
+      place(160 + Math.cos(turn) * 136, 160 + Math.sin(turn) * 136);
       requestAnimationFrame(spin);
     };
     requestAnimationFrame(spin);
@@ -165,13 +167,13 @@ const specks: Array<[number, number]> = [
     const root = document.querySelector<HTMLElement>('[data-constellation]');
     if (!root || root.dataset.drew === '1') return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
     const start = () => {
       if (root.dataset.drew === '1') return;
       root.dataset.drew = '1';
-      void draw(root);
+      if (reduce) showFinished(root);
+      else void draw(root);
     };
-    if (document.documentElement.dataset.splash === 'done') start();
+    if (reduce || document.documentElement.dataset.splash === 'done') start();
     else document.addEventListener('splash-done', start, { once: true });
   }
 

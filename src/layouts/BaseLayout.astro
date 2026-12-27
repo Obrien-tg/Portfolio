@@ -61,6 +61,16 @@ const jsonLd = {
     <div class="orb orb-2" aria-hidden="true"></div>
     <div class="orb orb-3" aria-hidden="true"></div>
 
+    <!-- Splash -->
+    <div id="splash" class="splash" aria-hidden="true" hidden>
+      <div class="splash-content">
+        <span class="splash-mark">✦</span>
+        <h1 class="splash-name">Obrien TG</h1>
+        <div class="splash-line"></div>
+        <p class="splash-tag">Websites · Apps · Digital tools</p>
+      </div>
+    </div>
+
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-spark focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
     <Header />
     <main id="main" transition:name="page-content" class="mx-auto w-full max-w-6xl px-5 pb-20 pt-12 md:pt-20"><slot /></main>
@@ -103,6 +113,44 @@ const jsonLd = {
         });
       };
 
+      const initSplash = () => {
+        const splash = document.getElementById('splash');
+        if (!splash) return;
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || sessionStorage.getItem('splash-seen')) {
+          splash.remove();
+          return;
+        }
+
+        splash.hidden = false;
+        document.body.classList.add('splash-on');
+
+        const end = () => {
+          splash.classList.add('splash-out');
+          document.body.classList.remove('splash-on');
+          sessionStorage.setItem('splash-seen', '1');
+          setTimeout(() => splash.remove(), 500);
+        };
+
+        const timer = setTimeout(end, 1200);
+
+        splash.addEventListener('click', () => {
+          clearTimeout(timer);
+          end();
+        });
+
+        const onKey = (e: KeyboardEvent) => {
+          if (['Escape', 'Enter', ' '].includes(e.key)) {
+            clearTimeout(timer);
+            end();
+            window.removeEventListener('keydown', onKey);
+          }
+        };
+        window.addEventListener('keydown', onKey);
+      };
+
+      initSplash();
       setupScrollReveals();
       document.addEventListener('astro:page-load', setupScrollReveals);
     </script>

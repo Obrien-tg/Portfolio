@@ -3,7 +3,7 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://obrien-tg.netlify.app',
+  site: 'https://obrientg.com',
   integrations: [tailwind(), sitemap({ filter: (page) => !page.includes('/contact/thanks') && !page.includes('/404') })],
   output: 'static',
 });

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://obrien-tg.netlify.app/sitemap-index.xml
+Sitemap: https://obrientg.com/sitemap-index.xml

@@ -4,7 +4,7 @@
 
 Personal page and portfolio for Obrien Takunda Gwanyanya.
 
-**Live site:** https://obrien-tg.netlify.app
+**Live site:** https://obrientg.com
 
 ## Overview
 

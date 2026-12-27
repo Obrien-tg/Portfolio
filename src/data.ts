@@ -20,6 +20,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "Lilly's Boutique",
+    description:
+      'A calm, personal website for Lilly T Gwanyanya\'s beauty and self-care services. Focused on nail artistry, cosmetic care, and thoughtful appointments with a gentle, glass-inspired design.',
+    stack: ['Astro', 'Tailwind CSS', 'TypeScript', 'Netlify Forms'],
+    status: 'Live',
+    highlight: 'Elegant royal-glass polish, private booking handoff via WhatsApp, structured data, and a focus on calm, personal care.',
+    url: 'https://github.com/Obrien-tg/lillys-boutique',
+    liveUrl: 'https://lillys-boutique.netlify.app',
+  },
+  {
     name: 'King Craft Arts',
     description:
       'A portfolio and custom-enquiry website for a South African bag brand, with a clear path for customers interested in made-to-order work.',

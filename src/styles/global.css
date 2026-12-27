@@ -7,6 +7,46 @@ html { scroll-behavior: smooth; }
 body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradient(circle at 75% 0%, rgba(139,233,253,.14), transparent 32rem); }
 :focus-visible { @apply outline-none ring-2 ring-spark ring-offset-2 ring-offset-ink; }
 
+/* Modern link styles */
+a {
+  @apply transition-colors duration-200;
+}
+a:not(.interactive-button):not([class*="bg-"]):not([class*="border-"]) {
+  @apply text-ice hover:text-spark;
+}
+/* Animated underline for text links */
+a.text-link,
+a[href^="mailto:"],
+a[href^="tel:"],
+a[href*="x.com"],
+a[href*="github.com"] {
+  @apply relative no-underline;
+}
+a.text-link::after,
+a[href^="mailto:"]::after,
+a[href^="tel:"]::after,
+a[href*="x.com"]::after,
+a[href*="github.com"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+a.text-link:hover::after,
+a[href^="mailto:"]:hover::after,
+a[href^="tel:"]:hover::after,
+a[href*="x.com"]:hover::after,
+a[href*="github.com"]:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
 /* Splash */
 .splash {
   position: fixed;
@@ -240,5 +280,13 @@ body.splash-on > :not(.splash):not(.orb) {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation-duration: .01ms !important;
+  }
+  a.text-link::after,
+  a[href^="mailto:"]::after,
+  a[href^="tel:"]::after,
+  a[href*="x.com"]::after,
+  a[href*="github.com"]::after {
+    transition: none !important;
+    transform: scaleX(1) !important;
   }
 }

@@ -1,3 +1,6 @@
+---
+const initial = `<span class="k">type</span><span class="i"> Direction</span><span class="p"> = </span><span class="s">"north"</span><span class="p">\n\n</span><span class="k">export function</span><span class="i"> build</span><span class="p">(</span><span class="i">idea</span><span class="p">: </span><span class="k">string</span><span class="p">) {\n  </span><span class="k">return</span><span class="p"> {\n    </span><span class="i">from</span><span class="p">: </span><span class="i">idea</span><span class="p">,\n    </span><span class="i">toward</span><span class="p">: </span><span class="s">"something real"</span><span class="p">,\n  }\n}</span>`;
+---
 <figure
   class="code-sketch animate-fade-up mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-slate-700 bg-ink shadow-2xl"
   style="--stagger-index: 1"
@@ -8,7 +11,7 @@
     <span class="h-1.5 w-1.5 rounded-full bg-spark" aria-hidden="true"></span>
     <span class="font-mono text-xs tracking-wide text-ice">direction.ts</span>
   </div>
-  <pre class="min-h-72 px-5 py-4 font-mono text-[13px] leading-7"><code data-code></code><span class="caret" data-caret aria-hidden="true"></span></pre>
+  <pre class="min-h-64 px-5 py-4 font-mono text-[13px] leading-7"><code data-code set:html={initial}></code><span class="caret" data-caret aria-hidden="true"></span></pre>
 </figure>
 
 <style>
@@ -101,7 +104,13 @@
   }
 
   function boot() {
-    document.querySelectorAll<HTMLElement>('[data-code-sketch]').forEach(mount);
+    document.querySelectorAll<HTMLElement>('[data-code-sketch]').forEach((root) => {
+      running.get(root)?.();
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+      const timer = window.setTimeout(() => mount(root), 2400);
+      running.set(root, () => window.clearTimeout(timer));
+    });
   }
 
   boot();

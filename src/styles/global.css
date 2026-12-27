@@ -11,45 +11,45 @@ body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradie
 .orb {
   position: fixed;
   border-radius: 50%;
-  filter: blur(90px);
+  filter: blur(100px);
   pointer-events: none;
   z-index: -1;
-  opacity: 0.18;
+  opacity: 0.35;
   animation: float 28s ease-in-out infinite;
 }
 
 .orb-1 {
-  width: 42rem;
-  height: 42rem;
-  background: rgba(139, 233, 253, 0.35);
-  top: -12%;
-  right: -8%;
+  width: 48rem;
+  height: 48rem;
+  background: rgba(139, 233, 253, 0.55);
+  top: -15%;
+  right: -10%;
   animation-delay: 0s;
 }
 
 .orb-2 {
-  width: 32rem;
-  height: 32rem;
-  background: rgba(99, 102, 241, 0.28);
-  bottom: -8%;
-  left: -6%;
+  width: 38rem;
+  height: 38rem;
+  background: rgba(99, 102, 241, 0.45);
+  bottom: -10%;
+  left: -8%;
   animation-delay: -14s;
 }
 
 .orb-3 {
-  width: 24rem;
-  height: 24rem;
-  background: rgba(139, 233, 253, 0.2);
-  top: 40%;
-  left: 30%;
+  width: 28rem;
+  height: 28rem;
+  background: rgba(139, 233, 253, 0.4);
+  top: 35%;
+  left: 25%;
   animation-delay: -7s;
-  opacity: 0.1;
+  opacity: 0.25;
 }
 
 @keyframes float {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(40px, -50px) scale(1.06); }
-  66% { transform: translate(-30px, 30px) scale(0.94); }
+  33% { transform: translate(50px, -60px) scale(1.08); }
+  66% { transform: translate(-40px, 40px) scale(0.92); }
 }
 
 /* Heading reveal — starts hidden only when the animation will run */

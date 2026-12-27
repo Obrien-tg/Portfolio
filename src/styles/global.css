@@ -52,10 +52,15 @@ body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradie
   66% { transform: translate(-30px, 30px) scale(0.94); }
 }
 
-/* Heading reveal */
+/* Heading reveal — starts hidden only when the animation will run */
 .heading-reveal {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+.has-scroll-reveal .heading-reveal:not(.is-visible) {
   clip-path: inset(0 100% 0 0);
-  animation: none;
+  opacity: 0;
 }
 
 .has-scroll-reveal .heading-reveal.is-visible {
@@ -125,11 +130,13 @@ body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradie
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .orb { animation: none; }
-  .has-scroll-reveal .animate-fade-up:not(.is-visible),
-  .has-scroll-reveal .heading-reveal:not(.is-visible) {
-    opacity: 1;
-    transform: none;
-    clip-path: none;
+  .heading-reveal,
+  .has-scroll-reveal .heading-reveal:not(.is-visible),
+  .has-scroll-reveal .animate-fade-up:not(.is-visible) {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
   }
   *, *::before, *::after {
     scroll-behavior: auto !important;

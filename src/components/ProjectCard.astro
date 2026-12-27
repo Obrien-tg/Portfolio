@@ -50,7 +50,7 @@ const { project, stagger = 0 } = Astro.props;
       target="_blank"
       rel="noopener noreferrer"
     >
-      View code <span aria-hidden="true">↗</span>
+      View code <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
     </a>
     {project.liveUrl && (
       <a
@@ -59,7 +59,7 @@ const { project, stagger = 0 } = Astro.props;
         target="_blank"
         rel="noopener noreferrer"
       >
-        Live site <span aria-hidden="true">↗</span>
+        Live site <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
       </a>
     )}
   </div>

@@ -22,13 +22,13 @@ const thanksUrl = new URL('/contact/thanks/', Astro.site ?? Astro.url).toString(
           <h2 class="font-display text-lg font-semibold text-white">Get in touch</h2>
         </div>
         <div class="mt-3 space-y-2 text-sm">
-          <a class="block text-ice underline underline-offset-4 hover:text-white" href={`mailto:${contact.mainEmail}`}>{contact.mainEmail}</a>
-          <a class="block text-slate-400 underline underline-offset-4 hover:text-ice" href={`mailto:${contact.secondaryEmail}`}>{contact.secondaryEmail}</a>
-          <a class="block text-slate-400 underline underline-offset-4 hover:text-ice" href={`tel:${contact.phoneLink}`}>{contact.phoneDisplay}</a>
-          <p class="text-slate-500">{contact.location}</p>
+          <a class="text-link block" href={`mailto:${contact.mainEmail}`}>{contact.mainEmail}</a>
+          <a class="text-link text-link-muted block" href={`mailto:${contact.secondaryEmail}`}>{contact.secondaryEmail}</a>
+          <a class="text-link text-link-muted block" href={`tel:${contact.phoneLink}`}>{contact.phoneDisplay}</a>
+          <p class="text-slate-400">{contact.location}</p>
         </div>
       </div>
-      <p class="text-sm italic text-slate-500">Curious by nature. Building for freedom.</p>
+      <p class="text-sm italic text-slate-400">Curious by nature. Building for freedom.</p>
     </aside>
     <form method="POST" action="https://api.web3forms.com/submit" class="space-y-6 rounded-2xl border border-slate-800 bg-panel/70 p-6 sm:p-8">
       <input type="hidden" name="access_key" value={ACCESS_KEY} />
@@ -38,9 +38,9 @@ const thanksUrl = new URL('/contact/thanks/', Astro.site ?? Astro.url).toString(
       <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
       <div><label class="font-medium text-white" for="name">Your name</label><input required id="name" name="name" autocomplete="name" class="mt-2 w-full rounded-lg border border-slate-700 bg-ink px-4 py-3 text-white" /></div>
       <div><label class="font-medium text-white" for="email">Email address</label><input required type="email" id="email" name="email" autocomplete="email" class="mt-2 w-full rounded-lg border border-slate-700 bg-ink px-4 py-3 text-white" /></div>
-      <div><label class="font-medium text-white" for="context">What do you have in mind? <span class="text-slate-500">(optional)</span></label><select id="context" name="project-context" class="mt-2 w-full rounded-lg border border-slate-700 bg-ink px-4 py-3 text-white"><option value="">Choose the closest fit</option><option value="New website">A new website</option><option value="Website improvements">Improve an existing website</option><option value="App or digital tool">An app or digital tool</option><option value="Maintenance or fixes">Maintenance or fixes</option><option value="Not sure yet">I'm still figuring it out</option><option value="Other">Something else</option></select></div>
+      <div><label class="font-medium text-white" for="context">What do you have in mind? <span class="text-slate-400">(optional)</span></label><select id="context" name="project-context" class="mt-2 w-full rounded-lg border border-slate-700 bg-ink px-4 py-3 text-white"><option value="">Choose the closest fit</option><option value="New website">A new website</option><option value="Website improvements">Improve an existing website</option><option value="App or digital tool">An app or digital tool</option><option value="Maintenance or fixes">Maintenance or fixes</option><option value="Not sure yet">I'm still figuring it out</option><option value="Other">Something else</option></select></div>
       <div><label class="font-medium text-white" for="message">Tell me a little about it</label><textarea required id="message" name="message" rows="6" placeholder="What are you trying to do? Who is it for? What's the main thing you need help with?" class="mt-2 w-full rounded-lg border border-slate-700 bg-ink px-4 py-3 text-white"></textarea></div>
-      <p class="text-xs leading-6 text-slate-500">I'll use these details only to respond to your enquiry. Please don't include passwords or other sensitive information.</p>
+      <p class="text-xs leading-6 text-slate-400">I'll use these details only to respond to your enquiry. Please don't include passwords or other sensitive information.</p>
       <button class="interactive-button rounded-lg bg-spark px-5 py-3 font-semibold text-ink hover:bg-white" type="submit">Send your message</button>
     </form>
   </div>

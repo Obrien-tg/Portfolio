@@ -39,11 +39,11 @@ import { contact } from '../data';
     </blockquote>
     <p class="mt-8 font-display text-lg font-semibold text-ice">Curious by nature. Building for freedom.</p>
     <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
-      <a class="hover:text-ice" href={`mailto:${contact.mainEmail}`}>Email me</a>
-      <a class="hover:text-ice" href={`tel:${contact.phoneLink}`}>{contact.phoneDisplay}</a>
+      <a class="text-link" href={`mailto:${contact.mainEmail}`}>Email me</a>
+      <a class="text-link" href={`tel:${contact.phoneLink}`}>{contact.phoneDisplay}</a>
       <span>{contact.location}</span>
-      <a class="hover:text-ice" href="https://github.com/Obrien-tg" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      <a class="hover:text-ice" href="https://x.com/Obrien_tg" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="https://github.com/Obrien-tg" target="_blank" rel="noopener noreferrer">GitHub <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="text-link" href="https://x.com/Obrien_tg" target="_blank" rel="noopener noreferrer">X <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </section>
 </BaseLayout>

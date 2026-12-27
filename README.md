@@ -20,7 +20,7 @@ This site presents:
 
 - Astro + TypeScript
 - Tailwind CSS
-- Netlify Forms
+- Web3Forms contact form
 
 ## Project Structure
 

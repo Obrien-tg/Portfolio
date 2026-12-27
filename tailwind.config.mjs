@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#07111f',
+        ink: '#07111f', // deep navy
         panel: '#0d1b2e',
-        ice: '#c9d4e2',
-        spark: '#8be9fd',
-        metal: '#d5dee8',
+        ice: '#e8eef5', // bright silver
+        spark: '#c7d2de', // silver accent (replaces cyan)
+        metal: '#d5dee8', // primary silver
         'metal-bright': '#f4f7fb',
-        'metal-deep': '#7d8b9c',
-        polar: '#3b82f6',
+        'metal-deep': '#8a97a8',
+        polar: '#a8b8c8', // muted silver-blue
         silver: '#c7d2de',
         frost: '#eaf3fb',
       },

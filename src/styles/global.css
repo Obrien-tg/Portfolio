@@ -4,7 +4,7 @@
 
 :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; interpolate-size: allow-keywords; }
 html { scroll-behavior: smooth; }
-body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradient(circle at 75% 0%, rgba(199,210,222,.12), transparent 32rem); }
+body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradient(circle at 75% 0%, rgba(139,233,253,.10), transparent 32rem); }
 :focus-visible { @apply outline-none ring-2 ring-spark ring-offset-2 ring-offset-ink; }
 
 /* Splash */
@@ -44,7 +44,7 @@ body { @apply bg-ink text-slate-200 antialiased; background-image: radial-gradie
   width: 0;
   height: 1px;
   margin: 1.25rem auto 0;
-  background: linear-gradient(90deg, transparent, #c7d2de, transparent);
+  background: linear-gradient(90deg, transparent, #8be9fd, transparent);
   animation: line-grow 600ms 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 .splash-tag {
@@ -79,7 +79,7 @@ body.splash-on > :not(.splash):not(.orb) {
   pointer-events: none;
 }
 
-/* Soft floating background orbs — now silver */
+/* Soft floating background orbs — silver base with one cyan accent */
 .orb {
   position: fixed;
   border-radius: 50%;
@@ -93,7 +93,7 @@ body.splash-on > :not(.splash):not(.orb) {
 .orb-1 {
   width: 50rem;
   height: 50rem;
-  background: rgba(199, 210, 222, 0.45);
+  background: rgba(139, 233, 253, 0.35);
   top: -18%;
   right: -12%;
   animation-delay: 0s;
@@ -111,7 +111,7 @@ body.splash-on > :not(.splash):not(.orb) {
 .orb-3 {
   width: 30rem;
   height: 30rem;
-  background: rgba(232, 238, 245, 0.35);
+  background: rgba(199, 210, 222, 0.32);
   top: 30%;
   left: 20%;
   animation-delay: -8s;
@@ -182,7 +182,7 @@ body.splash-on > :not(.splash):not(.orb) {
 }
 
 
-/* Link system — silver underlines and hover */
+/* Link system — silver resting state, cyan on hover/focus */
 
 .brand-link {
   border-radius: 0.5rem;
@@ -192,7 +192,7 @@ body.splash-on > :not(.splash):not(.orb) {
   color: #e8eef5;
 }
 .brand-link:hover .brand-mark {
-  filter: drop-shadow(0 0 8px rgba(199, 210, 222, 0.55));
+  filter: drop-shadow(0 0 8px rgba(139, 233, 253, 0.45));
 }
 
 .nav-link {
@@ -209,7 +209,7 @@ body.splash-on > :not(.splash):not(.orb) {
   bottom: 0.28rem;
   height: 1.5px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #c7d2de, #e8eef5);
+  background: linear-gradient(90deg, #c7d2de, #8be9fd);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -217,7 +217,7 @@ body.splash-on > :not(.splash):not(.orb) {
 }
 .nav-link:hover,
 .nav-link:focus-visible {
-  color: #e8eef5;
+  color: #8be9fd;
 }
 .nav-link:hover::after,
 .nav-link:focus-visible::after,
@@ -229,7 +229,7 @@ body.splash-on > :not(.splash):not(.orb) {
   font-weight: 500;
 }
 .nav-link[aria-current="page"]::after {
-  background: #c7d2de;
+  background: #8be9fd;
 }
 
 .nav-link-mobile::after {
@@ -248,7 +248,7 @@ body.splash-on > :not(.splash):not(.orb) {
   text-decoration: none;
   background-image:
     linear-gradient(rgba(199, 210, 222, 0.42), rgba(199, 210, 222, 0.42)),
-    linear-gradient(#e8eef5, #e8eef5);
+    linear-gradient(#8be9fd, #8be9fd);
   background-repeat: no-repeat;
   background-position: 0 calc(100% - 0.02em), 0 calc(100% - 0.02em);
   background-size: 100% 1px, 0% 1.5px;
@@ -259,7 +259,7 @@ body.splash-on > :not(.splash):not(.orb) {
 .text-link:focus-visible,
 .footer-link:hover,
 .footer-link:focus-visible {
-  color: #f4f7fb;
+  color: #8be9fd;
   background-size: 100% 1px, 100% 1.5px;
 }
 
@@ -267,7 +267,7 @@ body.splash-on > :not(.splash):not(.orb) {
   color: #8a97a8;
   background-image:
     linear-gradient(rgba(138, 151, 168, 0.55), rgba(138, 151, 168, 0.55)),
-    linear-gradient(#c7d2de, #c7d2de);
+    linear-gradient(#8be9fd, #8be9fd);
 }
 
 .footer-link {
@@ -288,7 +288,7 @@ a:focus-visible .link-arrow {
   @apply transition duration-200 ease-out active:scale-[.98] hover:brightness-110;
 }
 .interactive-button:hover {
-  box-shadow: 0 0 0 1px rgba(199, 210, 222, 0.35);
+  box-shadow: 0 0 0 1px rgba(139, 233, 253, 0.28);
 }
 
 .mobile-menu::details-content,

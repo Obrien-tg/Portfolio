@@ -1,0 +1,109 @@
+<figure
+  class="code-sketch animate-fade-up mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-slate-700 bg-ink shadow-2xl"
+  style="--stagger-index: 1"
+  data-code-sketch
+  aria-label="A live TypeScript sketch. A function takes an idea and points it toward something real."
+>
+  <div class="flex items-center gap-2 border-b border-slate-800 px-5 py-3">
+    <span class="h-1.5 w-1.5 rounded-full bg-spark" aria-hidden="true"></span>
+    <span class="font-mono text-xs tracking-wide text-ice">direction.ts</span>
+  </div>
+  <pre class="min-h-72 px-5 py-4 font-mono text-[13px] leading-7"><code data-code></code><span class="caret" data-caret aria-hidden="true"></span></pre>
+</figure>
+
+<style>
+  .code-sketch .k { color: #8be9fd; }
+  .code-sketch .i { color: #f4f7fb; }
+  .code-sketch .s { color: #c9d4e2; }
+  .code-sketch .p { color: #7d8b9c; }
+  .code-sketch .caret {
+    display: inline-block;
+    width: 7px;
+    height: 1.05em;
+    margin-left: 1px;
+    background: #8be9fd;
+    vertical-align: text-bottom;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .code-sketch .caret { animation: code-caret 1s steps(1) infinite; }
+  }
+  @keyframes code-caret { 50% { opacity: 0; } }
+</style>
+
+<script>
+  const tokens: Array<[string, string]> = [
+    ['k', 'type'],
+    ['i', ' Direction'],
+    ['p', ' = '],
+    ['s', '"north"'],
+    ['p', '\n\n'],
+    ['k', 'export function'],
+    ['i', ' build'],
+    ['p', '('],
+    ['i', 'idea'],
+    ['p', ': '],
+    ['k', 'string'],
+    ['p', ') {\n  '],
+    ['k', 'return'],
+    ['p', ' {\n    '],
+    ['i', 'from'],
+    ['p', ': '],
+    ['i', 'idea'],
+    ['p', ',\n    '],
+    ['i', 'toward'],
+    ['p', ': '],
+    ['s', '"something real"'],
+    ['p', ',\n  }\n}'],
+  ];
+
+  const chars = tokens.flatMap(([cls, text]) => [...text].map((ch) => [cls, ch] as const));
+
+  const running = new WeakMap<HTMLElement, () => void>();
+
+  function paint(code: HTMLElement, count: number) {
+    code.replaceChildren();
+    let span: HTMLSpanElement | null = null;
+    let last = '';
+    for (let i = 0; i < count; i++) {
+      const [cls, ch] = chars[i];
+      if (!span || cls !== last) {
+        span = document.createElement('span');
+        span.className = cls;
+        code.append(span);
+        last = cls;
+      }
+      span.textContent += ch;
+    }
+  }
+
+  function mount(root: HTMLElement) {
+    running.get(root)?.();
+    const code = root.querySelector<HTMLElement>('[data-code]');
+    if (!code) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      paint(code, chars.length);
+      running.set(root, () => {});
+      return;
+    }
+    let timer = 0;
+    const tick = (i: number) => {
+      paint(code, i);
+      if (i < chars.length) {
+        const delay = chars[i][1] === '\n' ? 160 : 28;
+        timer = window.setTimeout(() => tick(i + 1), delay);
+      } else {
+        timer = window.setTimeout(() => tick(0), 2800);
+      }
+    };
+    tick(0);
+    running.set(root, () => window.clearTimeout(timer));
+  }
+
+  function boot() {
+    document.querySelectorAll<HTMLElement>('[data-code-sketch]').forEach(mount);
+  }
+
+  boot();
+  document.addEventListener('astro:page-load', boot);
+</script>
